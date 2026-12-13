@@ -1,0 +1,78 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Date Time Picker Example</title>
+</head>
+<body>
+
+    <h3>Select Date and Time</h3>
+
+    <label>Appointment Date & Time:</label>
+    <input type="text" id="appointmentDateandTime">
+	<br><br>
+	<label>Appointment Date:</label>
+	<input type="text" id="appointmentDate">
+	<br><br>
+	<label>Appointment Time:</label>
+	<input type="text" id="appointmentTime">
+    <br><br>
+
+    <button onclick="showSelectedDate()">Get Selected Date</button>
+
+    <p id="result"></p>
+
+    <!-- Load your date picker -->
+    <script src="VanillaDateTimePicker.min.js"></script>
+
+    <script>
+        // Initialize date time picker
+        const picker1 = new VanillaDateTimePicker("#appointmentDateandTime", {
+            type: "datetime", 
+            timeFormat: "24h", 
+
+            onChange: function(value, date) {
+                console.log("Selected:", value);
+                console.log("Date object:", date);
+            }
+        });
+		// Initialize date time picker
+        const picker2 = new VanillaDateTimePicker("#appointmentDate", {
+            type: "date", 
+            timeFormat: "12h", 
+			onChange: function(value, date) {
+                console.log("Selected:", value);
+                console.log("Date object:", date);
+            }
+        });
+		// Initialize date time picker
+        const picker3 = new VanillaDateTimePicker("#appointmentTime", {
+            type: "time",  
+            timeFormat: "12h", 
+
+            onChange: function(value, date) {
+                console.log("Selected:", value);
+                console.log("Date object:", date);
+            }
+        });
+
+        // Get selected date
+        function showSelectedDate() {
+            const selectedDate1 = document.getElementById("appointmentDateandTime");
+			const selectedDate2 = document.getElementById("appointmentDate");
+			const selectedDate3 = document.getElementById("appointmentTime");
+
+            if (selectedDate1 || selectedDate2 || selectedDate3) {
+                document.getElementById("result").innerText =
+                    selectedDate1.value+"\n"+selectedDate2.value+"\n"+selectedDate3.value;
+            } else {
+                document.getElementById("result").innerText =
+                    "No date selected";
+            }
+        }
+    </script>
+
+</body>
+</html>
